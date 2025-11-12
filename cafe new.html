@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai & Chill Café</title>
+  <style>
+    /* === Global Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    header {
+      background: #3c2a21;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a.active {
+      border-bottom: 2px solid #ffcc33;
+      padding-bottom: 3px;
+    }
+
+    section {
+      padding: 50px 20px;
+      text-align: center;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    footer {
+      background: #3c2a21;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* === Hero (Home) === */
+    #home {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?auto=format&fit=crop&w=1200&q=80')
+          center/cover no-repeat;
+      color: white;
+    }
+
+    #home h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffcc33;
+      color: #3c2a21;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background: #f7b500;
+    }
+
+    /* === Menu === */
+    #menu {
+      background: #fff3e6;
+    }
+
+    #menu h2 {
+      color: #cc5500;
+      margin-bottom: 20px;
+    }
+
+    .menu-category {
+      margin: 25px auto;
+      max-width: 600px;
+      text-align: left;
+      background: #fffaf2;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-category h3 {
+      color: #a03b00;
+      margin-bottom: 10px;
+    }
+
+    .menu-category ul {
+      list-style: none;
+    }
+
+    .menu-category li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+
+    /* === About === */
+    #about {
+      background: #f3f0ff;
+      color: #2c1a4d;
+    }
+
+    #about h2 {
+      color: #4b2ca0;
+    }
+
+    #about ul {
+      list-style: none;
+      max-width: 500px;
+      margin: 20px auto;
+      text-align: left;
+    }
+
+    #about li {
+      padding: 5px 0;
+    }
+
+    /* === Contact === */
+    #contact {
+      background: #e7fff3;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    form button {
+      margin-top: 15px;
+      background: #3c2a21;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #ffcc33;
+      color: #3c2a21;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☕ Chai & Chill Café</h1>
+    <nav>
+      <a href="#" class="active" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('menu')">Menu</a>
+      <a href="#" onclick="showSection('about')">About</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="active">
+    <h2>Welcome to Chai & Chill Café</h2>
+    <p>
+      Experience the aroma of freshly brewed chai, crispy snacks, and cozy
+      conversations.  
+      Taste India’s heritage in every sip.
+    </p>
+    <a href="#" class="btn" onclick="showSection('menu')">Explore Our Menu</a>
+
+    <h3 style="margin-top:40px;">🌟 Today's Specials 🌟</h3>
+    <ul style="list-style:none;margin-top:10px;">
+      <li>Masala Chai with Samosa Combo</li>
+      <li>Filter Coffee & Banana Fritters</li>
+      <li>Paneer Tikka Sandwich</li>
+    </ul>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="menu-category">
+      <h3>Hot Beverages</h3>
+      <ul>
+        <li>Masala Chai – ₹50</li>
+        <li>Ginger Tea – ₹45</li>
+        <li>Filter Coffee – ₹60</li>
+        <li>Cardamom Tea – ₹55</li>
+        <li>Tulsi Green Tea – ₹70</li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Snacks & Bites</h3>
+      <ul>
+        <li>Veg Samosa – ₹40</li>
+        <li>Paneer Pakoda – ₹80</li>
+        <li>Onion Bhajiya – ₹60</li>
+        <li>Cheese Sandwich – ₹90</li>
+        <li>Aloo Tikki Burger – ₹100</li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>South Indian Specials</h3>
+      <ul>
+        <li>Mini Idli with Sambar – ₹70</li>
+        <li>Masala Dosa – ₹120</li>
+        <li>Medu Vada – ₹80</li>
+        <li>Filter Coffee Combo – ₹110</li>
+      </ul>
+    </div>
+
+    <div class="menu-category">
+      <h3>Cold Beverages</h3>
+      <ul>
+        <li>Iced Coffee – ₹120</li>
+        <li>Rose Milk – ₹90</li>
+        <li>Badam Shake – ₹130</li>
+        <li>Lassi (Sweet/Salted) – ₹100</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p style="max-width:600px;margin:10px auto;">
+      Founded in 2020, Chai & Chill Café is inspired by India’s street-side tea stalls
+      and the cozy warmth of our homes. From Assam tea gardens to the filter
+      coffee lanes of Chennai, every sip carries a story.
+    </p>
+
+    <h3 style="margin-top:30px;">Why Choose Us?</h3>
+    <ul>
+      <li>Freshly brewed tea & handcrafted coffee</li>
+      <li>Authentic Indian snacks and fusion delights</li>
+      <li>Eco-friendly packaging & sustainable sourcing</li>
+      <li>Cozy ambience with music and Wi-Fi</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 45, MG Road, Bengaluru, India</p>
+    <p>📞 +91 98765 43210</p>
+    <p>📧 hello@chaiandchill.in</p>
+
+    <form>
+      <label>Name</label>
+      <input type="text" placeholder="Your Name" required />
+
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com" required />
+
+      <label>Message</label>
+      <textarea rows="4" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Chai & Chill Café | Brewed with ❤️ in India</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach((sec) => {
+        sec.classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll("nav a").forEach((a) => a.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+  </script>
+</body>
+</html>
